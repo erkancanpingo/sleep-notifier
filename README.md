@@ -55,7 +55,7 @@ uninstall.sh          telefon onaylı kaldırma
 Terminalde proje dizinine gidin:
 
 ```bash
-cd /Users/erkan.yasa/sleep-notifier
+cd ~/sleep-notifier
 ```
 
 Betikleri çalıştırılabilir hale getirin:
