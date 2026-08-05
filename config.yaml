@@ -1,0 +1,41 @@
+# sleep-notifier yapılandırma dosyası
+# install.sh çalıştırıldığında telegram bölümü otomatik doldurulur.
+# Elle düzenlemek isterseniz: install.sh'ı tekrar çalıştırıp yeni değerleri girebilir
+# ya da bu dosyayı doğrudan güncelleyip servisi yeniden başlatabilirsiniz
+# (launchctl unload/load com.sleepnotifier.main.plist).
+
+telegram:
+  # @BotFather üzerinden alınan bot token'ı
+  bot_token: "YOUR_BOT_TOKEN"
+  # İzlemeyi başlatıp durdurabilecek, bildirimleri alacak yetkili chat_id'ler.
+  # @userinfobot ile kendi chat_id'nizi öğrenebilirsiniz. Birden fazla hesap eklenebilir.
+  authorized_chat_ids:
+    - 111111111
+    - 222222222
+
+detection:
+  # Eye Aspect Ratio (EAR) eşiği: bu değerin altı "gözler kapalı" kabul edilir.
+  ear_threshold: 0.21
+  # Gözler kesintisiz kaç saniye kapalı kalırsa "uykuya dalmış" bildirimi gitsin
+  eyes_closed_duration_sec: 8
+  # Kamerada kaç saniye hiç yüz algılanamazsa "kullanıcı ayrıldı" bildirimi gitsin
+  absence_duration_sec: 60
+  # Saniyede kaç kare işlensin (Intel i5 için düşük tutulmalı)
+  fps: 5
+  # İşlenecek görüntü çözünürlüğü [genişlik, yükseklik]
+  resolution: [320, 240]
+
+notifications:
+  # Aynı olay için tekrar bildirim göndermeden önce beklenecek süre (saniye)
+  cooldown_sec: 300
+  # Uyku tespitinde webcam görüntüsünü de Telegram'a gönder (varsayılan kapalı)
+  send_photo_on_sleep: false
+
+heartbeat:
+  # Ana process'in state.json'a "hala çalışıyorum" zaman damgası yazma sıklığı
+  interval_sec: 300
+
+watchdog:
+  # Son heartbeat'ten bu kadar saniye geçtiyse ana process'in çökmüş/durmuş
+  # olabileceği kabul edilip Telegram'a uyarı gönderilir
+  stale_after_sec: 900

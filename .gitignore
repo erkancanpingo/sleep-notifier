@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env
+venv/
+env/
+.venv/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Byte-compiled / optimized / DLL files
+*.egg-info/
+*.eggs/
+
+# VS Code
+.vscode/
+
+# System files
+*.swp
+*.swo
+
+# LaunchAgents local state
+~/Library/Application Support/sleep-notifier
