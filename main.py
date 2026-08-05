@@ -19,6 +19,7 @@ logger = logging.getLogger("sleep-notifier.main")
 EVENT_MESSAGES = {
     "sleep": "😴 Uyuya kalmış olabilirsiniz — gözler uzun süredir kapalı.",
     "absence": "🚶 Bilgisayar başında kimse görünmüyor.",
+    "eyes_missing": "⚠️ Gözler tespit edilemiyor — pozisyon/aydınlatma kontrolü yapın.",
 }
 
 

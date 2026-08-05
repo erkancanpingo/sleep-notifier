@@ -29,6 +29,8 @@ detection:
   movement_inactivity_sec: 10
   # Hareket algılamak için kareler arasındaki değişen piksel oranı eşiği
   movement_threshold_fraction: 0.01
+  # Gözler tespit edilemiyorsa bu kadar saniye sonra uyarı gönderilsin
+  eyes_missing_duration_sec: 60
 
 notifications:
   # Aynı olay için tekrar bildirim göndermeden önce beklenecek süre (saniye)

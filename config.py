@@ -67,6 +67,8 @@ def load_config(config_path: Path = None) -> dict:
     cfg["detection"].setdefault("movement_inactivity_sec", 10)
     # Fraction of pixels that must change between frames to count as movement
     cfg["detection"].setdefault("movement_threshold_fraction", 0.01)
+    # If eyes are not detected (EAR unavailable) for this many seconds, fire alert
+    cfg["detection"].setdefault("eyes_missing_duration_sec", 60)
 
     cfg.setdefault("notifications", {})
     cfg["notifications"].setdefault("cooldown_sec", 300)

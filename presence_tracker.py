@@ -42,6 +42,9 @@ class PresenceTracker:
         self.movement_threshold_fraction = movement_threshold_fraction
         self._prev_gray = None
         self._last_movement = time.time()
+        # eyes missing detection (if EAR not available for continuous period)
+        self.eyes_missing_duration = None
+        self.eyes_missing_since = None
 
     def _maybe_fire(self, event_type, frame):
         now = time.time()
@@ -110,3 +113,17 @@ class PresenceTracker:
         else:
             # reset if eyes opened
             self.eyes_closed_since = None
+
+        # eyes-missing: if we don't even get EAR readings for a while, alert
+        if self.eyes_missing_duration is None:
+            # lazy init from config default (main passes value via constructor if needed)
+            # fallback to 60 seconds
+            self.eyes_missing_duration = getattr(self, "movement_inactivity_sec", 60)
+
+        if median_ear is None:
+            if self.eyes_missing_since is None:
+                self.eyes_missing_since = now
+            elif now - self.eyes_missing_since >= self.eyes_missing_duration:
+                self._maybe_fire("eyes_missing", frame)
+        else:
+            self.eyes_missing_since = None
