@@ -13,7 +13,7 @@ Bu belgede macOS üzerinde `sleep-notifier` uygulamasını çalışır hale geti
 Terminali açın ve proje dizinine gidin:
 
 ```bash
-cd /Users/erkan.yasa/sleep-notifier
+cd ~/sleep-notifier
 ```
 
 Betikleri çalıştırılabilir hale getirin:
