@@ -62,7 +62,11 @@ def load_config(config_path: Path = None) -> dict:
     cfg["detection"].setdefault("eyes_closed_duration_sec", 8)
     cfg["detection"].setdefault("absence_duration_sec", 60)
     cfg["detection"].setdefault("fps", 5)
-    cfg["detection"].setdefault("resolution", [320, 240])
+    cfg["detection"].setdefault("resolution", [640, 480])
+    # If movement is not detected for this many seconds, consider idle
+    cfg["detection"].setdefault("movement_inactivity_sec", 10)
+    # Fraction of pixels that must change between frames to count as movement
+    cfg["detection"].setdefault("movement_threshold_fraction", 0.01)
 
     cfg.setdefault("notifications", {})
     cfg["notifications"].setdefault("cooldown_sec", 300)

@@ -23,7 +23,12 @@ detection:
   # Saniyede kaç kare işlensin (Intel i5 için düşük tutulmalı)
   fps: 5
   # İşlenecek görüntü çözünürlüğü [genişlik, yükseklik]
-  resolution: [320, 240]
+  resolution: [640, 480]
+  # Hareket algılama: eğer bu kadar saniye boyunca hareket yoksa (örn. 10)
+  # ve eşlik eden diğer durum sağlanıyorsa bildirim gönderilir.
+  movement_inactivity_sec: 10
+  # Hareket algılamak için kareler arasındaki değişen piksel oranı eşiği
+  movement_threshold_fraction: 0.01
 
 notifications:
   # Aynı olay için tekrar bildirim göndermeden önce beklenecek süre (saniye)

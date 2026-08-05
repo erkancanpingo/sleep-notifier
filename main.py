@@ -102,6 +102,8 @@ class App:
             absence_duration=det["absence_duration_sec"],
             cooldown=self.cfg["notifications"]["cooldown_sec"],
             on_event=self._handle_detection_event,
+            movement_inactivity_sec=det.get("movement_inactivity_sec", 10),
+            movement_threshold_fraction=det.get("movement_threshold_fraction", 0.01),
         )
 
         cap = cv2.VideoCapture(0)
